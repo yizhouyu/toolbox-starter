@@ -10,9 +10,9 @@
 #   KEY_DIR=/some/folder scripts/make-key.sh
 set -euo pipefail
 cd "$(dirname "$0")/../android"
+. ../scripts/find-java.sh   # keytool comes with Java; this finds the Java inside Android Studio if needed
 PROPS=keystore.properties
 if [ -f "$PROPS" ]; then echo "$PROPS already exists: keeping your current key."; exit 1; fi
-command -v keytool >/dev/null || { echo "keytool not found: it comes with Java (JDK 17+) and with Android Studio."; exit 1; }
 
 DIR=${KEY_DIR:-$HOME/toolbox-key}
 mkdir -p "$DIR"

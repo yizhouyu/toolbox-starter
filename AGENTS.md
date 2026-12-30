@@ -18,6 +18,7 @@ android/
 scripts/
   make-key.sh           makes the owner's signing key and android/keystore.properties
   release.sh            builds a signed release, writes update.json, uploads to GitHub Releases
+  find-java.sh          finds a working Java (Android Studio's own if needed); the two scripts above use it
 ```
 
 Rules the build enforces: `app` depends on `core` and every `feature-*`; a `feature-*` depends only on `core`.
@@ -49,7 +50,9 @@ Example: the owner asks for "a water tracker". Pick a short lowercase name, here
    (`Tool.Screen`), use `Page` / `Section` / `Item` from `core`, and `MaterialTheme.colorScheme` colours (light and
    dark both work then).
 7. Check: `cd android && ./gradlew testDebugUnitTest assembleDebug`. Install with `./gradlew installDebug` when a
-   phone or emulator is connected. The tool's card shows on the home screen.
+   phone or emulator is connected. The tool's card shows on the home screen. Tell the owner how to get it onto
+   their phone: click ▶ Run in Android Studio again, or `./gradlew installDebug`. It installs over the old app and
+   keeps the data.
 
 ## Conventions
 
@@ -73,6 +76,18 @@ cd android
 ```
 
 Run the unit tests and the build before saying a change is done.
+
+If `./gradlew` fails with "Unable to locate a Java Runtime" or "JAVA_HOME is not set", the owner probably has
+Android Studio but no separate Java. Run `scripts/find-java.sh` first, in the same shell command, from the repo's
+root folder; it uses the Java inside Android Studio:
+
+```
+. scripts/find-java.sh && (cd android && ./gradlew testDebugUnitTest assembleDebug)
+```
+
+It looks in the usual Android Studio folders on macOS, Windows (Git Bash) and Linux; only the macOS ones have been
+tried. If it finds nothing, ask the owner where Android Studio is and set `JAVA_HOME` to its `jbr` folder. Do not
+change `gradlew`.
 
 ## Do not change (without the owner saying so, and telling them what it costs)
 

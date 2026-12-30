@@ -10,6 +10,7 @@
 #   DRY_RUN=1 scripts/release.sh "…"   steps 1–3 only, nothing is uploaded
 set -euo pipefail
 cd "$(dirname "$0")/.."
+. scripts/find-java.sh   # ./gradlew needs Java; this finds the Java inside Android Studio if needed
 NOTES=${1:-}
 G=android/app/build.gradle.kts
 
