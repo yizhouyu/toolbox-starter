@@ -127,10 +127,10 @@ The script bumps the version, runs the tests, builds the app and uploads it. The
 
 ### 6. Your first update
 
-1. Open the app. The home screen says "Version x is available".
+1. Open the app. The home screen says "Version x is available". If it doesn't show up right after you publish, go to **Settings** and tap **Check**.
 2. The first time, the button says **Allow**. Tap it. Android opens "Install unknown apps" for this app. Turn the switch on and go back.
 3. Tap **Update**. Android asks "Do you want to update this app?" Tap **Update**.
-4. Google Play Protect may say it blocked the app because it hasn't seen apps from this developer before. That's because your app isn't in a store. Tap **More details**, then **Install anyway**. The wording differs between phones.
+4. Google Play Protect will probably step in, because it hasn't seen your app before (it isn't in a store). It may say **App scan recommended**: tap **Scan app**, or tap **More details** and then **Install without scanning**. Or it may say it **blocked** the app: tap **More details**, then **Install anyway**. The wording differs between phones.
 5. The app closes when it's done. Open it again: it's the new version, and your data is still there.
 
 ## Google's developer verification

@@ -16,7 +16,7 @@
     <string name="update_now">Update</string>
     <string name="update_allow">Allow</string>
     <string name="update_allow_why">Android needs your OK once before this app can install updates. Tap Allow, turn on the switch, then come back and tap Update.</string>
-    <string name="update_confirm">Tap Update in the system dialog. If Play Protect says it blocked the app, tap More details, then Install anyway.</string>
+    <string name="update_confirm">Tap Update in the system dialog. If Google Play Protect steps in, tap More details, then Install without scanning (or Install anyway).</string>
     <string name="update_bad_checksum">The download did not match the checksum in update.json, so it was deleted and not installed.</string>
     <string name="update_failed">Update failed: %1$s</string>
 </resources>

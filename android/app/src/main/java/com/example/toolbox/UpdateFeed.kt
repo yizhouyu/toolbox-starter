@@ -31,9 +31,12 @@ object UpdateFeed {
         return Update(j.getInt("versionCode"), j.getString("versionName"), j.optString("notes"), apk, sha)
     }
 
-    fun fetch(feedUrl: String, allowHttp: Boolean = false): Update {
+    fun fetch(feedUrl: String, allowHttp: Boolean = false): Update = parse(fetchJson(feedUrl, allowHttp), feedUrl, allowHttp)
+
+    /** update.json as text (the app keeps the last one, see Updater). */
+    fun fetchJson(feedUrl: String, allowHttp: Boolean = false): String {
         require(feedUrl.startsWith("https://") || allowHttp) { "updateUrl must start with https://" }
-        return parse(String(get(feedUrl).use { it.readBytes() }), feedUrl, allowHttp)
+        return String(get(feedUrl).use { it.readBytes() })
     }
 
     /** Download [u]'s APK into [dest] and check its sha256. Throws [ChecksumMismatch] (and deletes [dest]) if it differs. */

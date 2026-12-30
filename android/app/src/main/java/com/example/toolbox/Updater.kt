@@ -47,6 +47,13 @@ class Updater(private val context: Context, private val scope: CoroutineScope) {
 
     private fun say(text: String, failure: Boolean = false) { message = text; failed = failure }
 
+    init {
+        // the last update.json is kept, so "Version x is available" is still there after the app restarts
+        if (enabled) available = prefs.getString("latest", null)
+            ?.let { runCatching { UpdateFeed.parse(it, BuildConfig.UPDATE_URL, allowHttp) }.getOrNull() }
+            ?.takeIf { it.versionCode > BuildConfig.VERSION_CODE }
+    }
+
     fun checkIfDue() {
         if (enabled && System.currentTimeMillis() - prefs.getLong("lastCheck", 0) > 60 * 60_000L) check(asked = false)
     }
@@ -57,8 +64,9 @@ class Updater(private val context: Context, private val scope: CoroutineScope) {
         if (asked) say("")
         scope.launch {
             try {
-                val u = withContext(Dispatchers.IO) { UpdateFeed.fetch(BuildConfig.UPDATE_URL, allowHttp) }
-                prefs.edit().putLong("lastCheck", System.currentTimeMillis()).apply()
+                val json = withContext(Dispatchers.IO) { UpdateFeed.fetchJson(BuildConfig.UPDATE_URL, allowHttp) }
+                val u = UpdateFeed.parse(json, BuildConfig.UPDATE_URL, allowHttp)
+                prefs.edit().putLong("lastCheck", System.currentTimeMillis()).putString("latest", json).apply()
                 available = u.takeIf { it.versionCode > BuildConfig.VERSION_CODE }
                 if (asked && available == null) say(context.getString(R.string.update_latest, BuildConfig.VERSION_NAME))
             } catch (e: Exception) {
