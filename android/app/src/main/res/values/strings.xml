@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Chinese is the default; values-en/ has the English (Android picks by the phone's language). -->
+<!-- English is the default (values/). Chinese is in values-zh/. Android picks by the phone's language:
+     Chinese phones get Chinese, every other language gets English. -->
 <resources>
-    <string name="app_name">工具箱</string>
-    <string name="settings">设置</string>
-    <string name="about">关于</string>
-    <string name="version">版本 %1$s（%2$d）</string>
+    <string name="app_name">Toolbox</string>
+    <string name="settings">Settings</string>
+    <string name="about">About</string>
+    <string name="version">Version %1$s (%2$d)</string>
 
-    <string name="update_check">检查更新</string>
-    <string name="update_check_now">检查</string>
-    <string name="update_checking">正在检查…</string>
-    <string name="update_latest">已经是最新版本（%1$s）</string>
-    <string name="update_check_failed">没检查成功：%1$s</string>
-    <string name="update_available">有新版本 %1$s</string>
-    <string name="update_now">更新</string>
-    <string name="update_allow">允许安装</string>
-    <string name="update_allow_why">第一次更新前，安卓要你允许这个 app 安装更新：点「允许安装」，打开开关，再回来点「更新」。</string>
-    <string name="update_confirm">请在系统弹窗里点「更新」。如果 Play 保护机制说已拦截，点开详情，选「仍然安装」。</string>
-    <string name="update_bad_checksum">下载的安装包和 update.json 里的校验值对不上，已丢弃，没有安装。</string>
-    <string name="update_failed">没更新成功：%1$s</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_check_now">Check</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_latest">Up to date (%1$s)</string>
+    <string name="update_check_failed">Could not check: %1$s</string>
+    <string name="update_available">Version %1$s is available</string>
+    <string name="update_now">Update</string>
+    <string name="update_allow">Allow</string>
+    <string name="update_allow_why">Android needs your OK once before this app can install updates. Tap Allow, turn on the switch, then come back and tap Update.</string>
+    <string name="update_confirm">Tap Update in the system dialog. If Play Protect says it blocked the app, tap More details, then Install anyway.</string>
+    <string name="update_bad_checksum">The download did not match the checksum in update.json, so it was deleted and not installed.</string>
+    <string name="update_failed">Update failed: %1$s</string>
 </resources>

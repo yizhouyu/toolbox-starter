@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chinese (中文). The default, English, is in values/. Keep both files in step. -->
+<resources>
+    <string name="counter_name">计数器</string>
+    <string name="counter_blurb">点一下，加一</string>
+    <string name="counter_hint">点一下 +1</string>
+</resources>
