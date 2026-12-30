@@ -5,7 +5,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// Your own signing key (README step 2): android/keystore.properties, not in git.
+// Your own signing key (README, step 3; scripts/make-key.sh): android/keystore.properties, not in git.
 // Without it, both debug and release builds use the Android SDK's debug key from this computer.
 val keystore = Properties().apply {
     val f = rootProject.file("keystore.properties")

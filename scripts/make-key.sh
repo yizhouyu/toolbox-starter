@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# make-key.sh — make your own signing key once (README step 2) and write android/keystore.properties.
+# make-key.sh — make your own signing key once and write android/keystore.properties (README).
 #
 # Android only installs an update over your app if it is signed with the same key. Lose the key and you can never
 # update that install again: you have to uninstall (its data goes with it) and install fresh. So:
@@ -32,4 +32,4 @@ keytool -genkeypair -keystore "$JKS" -storetype PKCS12 -alias release -keyalg RS
 chmod 600 "$PROPS" "$JKS"
 echo "Made $JKS and android/$PROPS."
 echo "Back up BOTH files now. Without them you cannot update the app on your phone."
-echo "The next install is signed with this key: uninstall the copy from step 1 first (its data goes with it)."
+echo "Next: set updateUrl and run scripts/release.sh (see the README)."

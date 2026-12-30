@@ -18,7 +18,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * Automatic updates without an app store (README step 2). Off when updateUrl in gradle.properties is empty:
+ * Updates without an app store or a cable (README). Off when updateUrl in gradle.properties is empty:
  * then nothing here runs and the app shows no update UI.
  *
  * Checks update.json when the app comes to the front (at most once an hour). "Update" downloads the APK, checks
