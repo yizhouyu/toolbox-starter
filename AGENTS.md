@@ -17,7 +17,7 @@ android/
   feature-counter/      the example tool, and the template for new tools
 scripts/
   make-key.sh           makes the owner's signing key and android/keystore.properties
-  release.sh            builds a signed release, writes update.json, uploads to GitHub Releases
+  release.sh            builds a signed release, writes update.json, uploads to GitHub Releases (see "Publish")
   find-java.sh          finds a working Java (Android Studio's own if needed); the two scripts above use it
 ```
 
@@ -50,9 +50,27 @@ Example: the owner asks for "a water tracker". Pick a short lowercase name, here
    (`Tool.Screen`), use `Page` / `Section` / `Item` from `core`, and `MaterialTheme.colorScheme` colours (light and
    dark both work then).
 7. Check: `cd android && ./gradlew testDebugUnitTest assembleDebug`. Install with `./gradlew installDebug` when a
-   phone or emulator is connected. The tool's card shows on the home screen. Tell the owner how to get it onto
-   their phone: click ▶ Run in Android Studio again, or `./gradlew installDebug`. It installs over the old app and
-   keeps the data.
+   phone or emulator is connected. The tool's card shows on the home screen. Then tell the owner how to get it onto
+   their phone: publish a new version (see "Publish") and tap Update in the app. If they use the USB cable
+   instead: click ▶ Run in Android Studio again, or `./gradlew installDebug`. Either way the data stays.
+
+## Publish (the owner's phone installs from GitHub Releases, no cable)
+
+The README's "Put it on your phone" is the main way. What you can run for the owner, from the repo's root folder:
+
+- First time only: `scripts/make-key.sh`, then set `updateUrl=https://github.com/<user>/<repo>/releases/latest/download/update.json`
+  in `android/gradle.properties` for the GitHub repo this folder is pushed to (`git remote get-url origin`).
+  Never make a second key if `android/keystore.properties` exists, and remind the owner to back up both files
+  that make-key.sh names.
+- Each release: `scripts/release.sh "<what changed, one short line>"`, then `git commit -am "Release <version>"`
+  and `git push`. If it fails, it puts the version number back; fix the cause and run it again.
+  `DRY_RUN=1 scripts/release.sh "…"` builds without uploading.
+- Then tell the owner the phone part (they do it themselves): the first time, open
+  `https://github.com/<user>/<repo>/releases/latest` in the phone's browser and install the `.apk`; after that, the
+  app shows "Version x is available" (or Settings → Check) and they tap Update.
+
+The owner has to do these themselves: `gh auth login`, backing up the key, and every tap on the phone. Do not create
+a GitHub repo, change a repo's visibility or delete releases unless the owner asked for exactly that.
 
 ## Conventions
 

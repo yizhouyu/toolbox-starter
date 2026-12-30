@@ -15,3 +15,6 @@ keystore.properties
 *.keystore
 
 .DS_Store
+
+# left behind only if scripts/release.sh is killed halfway
+*.before-release
