@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Chinese is the default; values-en/ has the English. Names start with the module's prefix (core_). -->
+<!-- English is the default (values/), Chinese is in values-zh/. Names start with the module's prefix (core_). -->
 <resources>
-    <string name="core_back">返回</string>
+    <string name="core_back">Back</string>
 </resources>

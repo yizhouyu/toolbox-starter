@@ -19,7 +19,7 @@ android {
     }
 
     defaultConfig {
-        // The app's identity on the phone. Change it once, before you rely on the app (README: "Rename").
+        // The app's identity on the phone. Change it once, before you rely on the app (README: "Rename it").
         // Changing it later installs a second, separate app; the first one keeps its data.
         applicationId = "com.example.toolbox"
         minSdk = 26

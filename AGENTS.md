@@ -33,11 +33,11 @@ Example: the owner asks for "a water tracker". Pick a short lowercase name, here
    (`CounterTool.kt` → `WaterTool.kt`, …) and file contents. That one rule changes, as needed:
    - the package (`com.example.toolbox.water`) and `namespace` in `build.gradle.kts`;
    - the classes (`WaterTool`, `Water`, `WaterScreen`, `WaterTest`) and the tool's `id = "water"`;
-   - the string names (`water_…` in `res/values/strings.xml` and `res/values-en/strings.xml`). They must be unique
+   - the string names (`water_…` in `res/values/strings.xml` and `res/values-zh/strings.xml`). They must be unique
      across all modules, or one module's text silently replaces another's;
    - the storage name (SharedPreferences `"water"`), so the new tool does not share the counter's data.
 
-   Then write the tool's texts (Chinese in `values/`, English in `values-en/`) and pick an icon from
+   Then write the tool's texts (English in `values/`, Chinese in `values-zh/`) and pick an icon from
    `Icons.Rounded` (only `material-icons-core` is included:
    https://developer.android.com/reference/kotlin/androidx/compose/material/icons/Icons).
    `grep -ri counter android/feature-water` must print nothing.
@@ -53,8 +53,10 @@ Example: the owner asks for "a water tracker". Pick a short lowercase name, here
 
 ## Conventions
 
-- Every text the user sees is a string resource: Chinese in `values/strings.xml` (the default), English in
-  `values-en/strings.xml`. Add both. Names start with the module's prefix (`counter_`, `core_`, none for `app`).
+- Every text the user sees is a string resource: English in `values/strings.xml` (the default, shown for every
+  language except Chinese), Chinese in `values-zh/strings.xml`. Add both. Names start with the module's prefix
+  (`counter_`, `core_`, none for `app`). To support another language, add `values-<code>/strings.xml` (for example
+  `values-fr`) in each module.
 - Data stays on the phone (SharedPreferences, or files in `context.filesDir`). Logic that can be tested goes into a
   class without Android types, with a JVM unit test next to it (see `Counter` and `CounterTest`).
 - New libraries: only from `google()` / `mavenCentral()`, with an open-source licence, and only when the platform
