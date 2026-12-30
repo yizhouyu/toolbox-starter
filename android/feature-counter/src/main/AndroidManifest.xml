@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A tool's own permissions and activities go here; the build merges them into the app's manifest. -->
+<manifest />

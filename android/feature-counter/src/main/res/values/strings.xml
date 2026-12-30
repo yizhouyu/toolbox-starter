@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chinese is the default; values-en/ has the English. Every name starts with counter_: resources of all modules
+     end up in one app, and two modules with the same name would overwrite each other. -->
+<resources>
+    <string name="counter_name">计数器</string>
+    <string name="counter_blurb">点一下，加一</string>
+    <string name="counter_hint">点一下 +1</string>
+</resources>

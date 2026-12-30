@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the window behind the Compose screens (seen for a moment at start). The real colours: core/Theme.kt. -->
+<resources>
+    <style name="Theme.Toolbox" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

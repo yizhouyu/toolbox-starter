@@ -1,0 +1,17 @@
+# Build output
+.gradle/
+build/
+.kotlin/
+dist/
+
+# Android Studio
+.idea/
+*.iml
+local.properties
+
+# Signing key and its passwords: never in git (see README, step 2)
+keystore.properties
+*.jks
+*.keystore
+
+.DS_Store
