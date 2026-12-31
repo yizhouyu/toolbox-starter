@@ -36,8 +36,8 @@ else
     export PATH="$JAVA_HOME/bin:$PATH"
     echo "Using the Java that comes with Android Studio: $JAVA_HOME"
   else
-    echo "No working Java found. Install Android Studio (it includes Java) or a JDK 17 or newer." >&2
-    echo "If Android Studio is installed somewhere unusual, set JAVA_HOME to its \"jbr\" folder." >&2
+    echo "No working Java found. Install a JDK 17 or newer (README: \"Without Android Studio\")." >&2
+    echo "If you have Android Studio (it includes Java) somewhere unusual, set JAVA_HOME to its \"jbr\" folder." >&2
     unset toolbox_found toolbox_dir
     return 1 2>/dev/null || exit 1
   fi
