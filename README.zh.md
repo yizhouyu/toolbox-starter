@@ -4,9 +4,12 @@
 
 一个只装在你自己手机上的安卓 app 的起点：一个外壳（首页、设置）装几个小工具，不上应用商店。给想用 AI 编程工具给自己做点小东西、但没写过安卓的人。在电脑上编译，发到你自己的 GitHub 页面上；手机用浏览器从那里下载安装，以后 app 自己更新。不用插线，不用应用商店，不用服务器。
 
-- **要准备的**：一台电脑（Mac、Windows、Linux 都行）、一部安卓手机、一个免费的 GitHub 账号。全程免费。
-- **终端**：下面的步骤是在终端里敲几条命令。也可以交给 AI 编程工具（Claude Code、Codex、Cursor 等）替你跑，每一步都给了可以直接对它说的一句话。
-- **时间**：第一次大约一小时，多半时间在下载 Android Studio（估计，下载没有计时）。实测时（那台电脑上已经有编译要下载的东西）：发布一次不到 1 分钟，手机浏览器安装大约 4 分钟，第一次更新大约 3 分钟。
+- **要准备的**：
+  - 一台电脑（Mac、Windows、Linux 都行）
+  - 一部安卓手机
+  - 一个能在你电脑上运行命令的 AI agent，比如 Claude Code、Codex、Cursor（也可以自己敲命令）
+  - 一个免费的 [GitHub](https://github.com) 账号
+- **时间**：主要花在下载上，一共约 1 GB（选装 Android Studio 的话更多）。我们在一台网速很快的 Mac 上实测，AI agent 从零到做出签好名的 app 大约 6 分钟，不算只能你自己做的部分；一般的网络会更久。之后发布一次不到 1 分钟，手机浏览器安装大约 4 分钟，第一次更新大约 3 分钟。
 - **只适用于安卓手机。** iPhone 用不了。
 
 <p>
@@ -17,6 +20,24 @@
 </p>
 
 *首页截图里有两个工具。「喝水」是照着 [AGENTS.md](AGENTS.md) 加出来的例子，仓库里只有「计数器」。*
+
+## 从这里开始：把这句话交给你的 AI agent
+
+```text
+Read the README and AGENTS.md in https://github.com/yizhouyu/toolbox-starter and set it up for me. Install whatever is missing. Add a tool that tracks how much water I drink, then publish the app to a new repo on my GitHub called my-toolbox.
+```
+
+（意思是：读这个仓库的 README 和 AGENTS.md，替我装好；缺什么装什么；加一个记录喝水量的工具，然后把 app 发布到我 GitHub 上一个新仓库 my-toolbox。）
+
+它会装好缺的东西（Java 和安卓命令行工具，不装 Android Studio），加上工具，发布 app。有五件事要你自己来，到时它会停下来问你：
+
+1. 回答是否同意 [Android SDK 许可协议](https://developer.android.com/studio/terms)：谷歌给编译安卓 app 的免费工具定的使用条款。
+2. 登录 GitHub，免费账号就够。
+3. 选代码公开还是私有。不管选哪个，安装包本身都必须公开，手机才能下载。
+4. 备份它生成的两个签名相关文件（[第 3 步](#3-做自己的签名文件)）。它会等你存好再继续。
+5. 在手机上安装 app（[第 6 步](#6-装到手机上你自己)）。
+
+想自己动手写代码？也可以用 [Android Studio](https://developer.android.com/studio)，但不是必需的。完整步骤在下面。
 
 ## 里面有什么
 
@@ -31,13 +52,15 @@
 
 标着 **（你自己）** 的步骤要你本人来：AI 不能替你登录、替你保管备份，也不能在你手机上点。其他步骤可以自己敲，也可以把给出的那句话交给 AI 编程工具。目前只在安卓模拟器（Android 16）上试过，还没在真手机上试过。
 
-### 1. 装三个程序（你自己）
+### 1. 装好缺的东西
 
-- [Android Studio](https://developer.android.com/studio)。装好后打开一次，按向导用默认设置走完，然后关掉。不用在里面打开这个项目：装它只是为了编译要用的两样东西，Java 和 Android SDK，脚本会自己找到它们。
+- **Java 和 Android SDK**，编译 app 要用的两样东西。AI agent 可以[不装 Android Studio](#不装-android-studio) 就把它们装好。**（你自己）** 它必须先问你是否同意 Android SDK 许可协议。
 - [Git](https://git-scm.com/downloads)。Windows 上它会带一个 **Git Bash**，下面的命令都在 Git Bash 里运行。
-- GitHub 的命令行工具 [gh](https://cli.github.com/)。没有 GitHub 账号就先在 [GitHub](https://github.com) 注册一个（免费），然后在终端里运行 `gh auth login`，它会通过浏览器登录。
+- GitHub 的命令行工具 [gh](https://cli.github.com/)。**（你自己）** 没有 GitHub 账号就先在 [GitHub](https://github.com) 注册一个（免费），然后在终端里运行 `gh auth login`，它会通过浏览器登录。
 
-为什么要装一个用不上的 Android Studio？它是一次就能装好 Java 和 SDK、还替你接受 SDK 许可协议的那个下载。不装的话，要自己分别装 JDK 和安卓命令行工具再配置（[见下面](#不装-android-studio)）。另外，[插 USB 线的装法](#另一种装法用-usb-线)也要用它。
+交给 AI 的话，对它说：**「Install what this project needs, following AGENTS.md.」**
+
+**可选：[Android Studio](https://developer.android.com/studio)**，适合想自己写代码，或者想用[插 USB 线的装法](#另一种装法用-usb-线)的人。它自带 Java 和 SDK。装好后打开一次，按向导用默认设置走完，然后关掉，脚本会自己找到这两样东西。
 
 ### 2. 在 GitHub 上放一份你自己的
 
@@ -53,10 +76,11 @@ gh repo create my-toolbox --public --source=. --push
 ```
 
 - 第二行把提交用的邮箱设成 GitHub 给你的隐私邮箱（以 `@users.noreply.github.com` 结尾），因为公开仓库里谁都能看到这个邮箱。不设的话，Git 可能会悄悄用你电脑的用户名和机器名。
-- 最后一行在 GitHub 上新建一个公开仓库（这里叫 `my-toolbox`），把文件夹传上去。必须是公开的，手机才能下载。（想让代码保持私有，见[代码保持私有](#代码保持私有)。）
+- 最后一行在 GitHub 上新建一个仓库（这里叫 `my-toolbox`），把文件夹传上去。
+- **公开还是私有？** 用 `--public`，谁都能看到你的代码。想保持私有，就不要运行最后一行，改照[代码保持私有](#代码保持私有)做。只有安装包必须公开，不然手机没法下载。
 - 用的是 `git clone` 而不是 ZIP？先运行 `git remote remove origin`。
 
-交给 AI 的话（先自己跑完 `gh auth login`），对它说：**「Put this folder on my GitHub as a new public repo called my-toolbox, following the README.」**
+交给 AI 的话（先自己跑完 `gh auth login`），对它说：**「Put this folder on my GitHub as a new repo called my-toolbox, following AGENTS.md.」** 它会问你要公开还是私有。
 
 ### 3. 做自己的签名文件
 
@@ -68,7 +92,7 @@ scripts/make-key.sh
 
 它在 `~/toolbox-key/release.jks` 生成签名文件，在 `android/keystore.properties` 写下密码。`.gitignore` 会让两个文件都不进 git。
 
-**（你自己）马上把这两个文件备份**到你信得过的地方（密码管理器、U 盘、私人网盘）。丢了签名文件，手机上已经装的 app 就再也没法更新，只能卸载重装，数据跟着没掉。没有任何人能帮你找回来。
+**（你自己）马上把这两个文件备份**到你信得过的地方（密码管理器、U 盘、私人网盘）。丢了签名文件，手机上已经装的 app 就再也没法更新，只能卸载重装，数据跟着没掉。没有任何人能帮你找回来。交给 AI 的话，它必须告诉你这两个文件在哪里，等你说存好了再发布。
 
 ### 4. 告诉 app 去哪里找更新
 
@@ -149,7 +173,20 @@ git push
 
 ### 代码保持私有
 
-把你的仓库设成私有，另建一个公开的空仓库（比如 `my-toolbox-releases`），`updateUrl` 里写那个公开仓库。`release.sh` 会把文件传到 `updateUrl` 里写的那个仓库，手机也从那里下载。
+用两个仓库：一个私有的放代码，一个公开的只放安装包和 `update.json`。[第 2 步](#2-在-github-上放一份你自己的)里不运行最后一行，改成运行：
+
+```
+gh repo create my-toolbox --private --source=. --push
+gh repo create my-toolbox-releases --public --add-readme
+```
+
+（加 `--add-readme` 是因为 GitHub 不能在空仓库里发布 release。）第 4 步的 `updateUrl` 写第二个仓库：
+
+```
+updateUrl=https://github.com/<你的用户名>/my-toolbox-releases/releases/latest/download/update.json
+```
+
+`release.sh` 会把文件传到 `updateUrl` 里写的那个仓库，手机也从那里下载：第 6 步打开的是 `github.com/<你的用户名>/my-toolbox-releases/releases/latest`。安装包仍然是公开的，知道链接的人都能下载。
 
 ### 不用 GitHub
 
@@ -182,17 +219,39 @@ git push
   - 手机用户这边还有一个「高级流程」（advanced flow）：一次性设置（开开发者模式、重启、等一天、再用指纹或密码确认）以后，可以安装未验证开发者的 app。（[FAQ](https://developer.android.com/developer-verification/guides/faq)）
 - 对这里的影响：FAQ 还写着，未登记的 app 只有在打开了高级流程或用 ADB 时才能安装或更新（原话：「Unregistered apps can only be installed or updated when the advanced flow is enabled or by using ADB.」）。等规则推到你所在的地方、也管到旁加载的 app 时，用浏览器安装和 app 内更新就需要把包名登记上（免费账号就够），或者在手机上打开高级流程。用 USB 线装不受影响。官方页面没说第一轮到现在执行得怎么样。所以前面建议把 `applicationId` 改成你自己的名字。
 
+## 不装 Android Studio
+
+只在 Apple 芯片的 Mac 上实测过；Windows 和 Linux 的文件夹是通常的位置，没有试过。不需要管理员密码，也不用设 `ANDROID_HOME`。
+
+1. **Java。** 装一个 JDK，17 或更新的版本；我们实测用的是 [Temurin 21](https://adoptium.net/temurin/releases/?version=21)。Mac 上把 `.tar.gz` 解压到 `~/Library/Java/JavaVirtualMachines/`，系统会自己找到。Windows 和 Linux 上把 `JAVA_HOME` 设成 JDK 的文件夹。
+2. **许可协议（你自己）。** 先读 [Android SDK 许可协议](https://developer.android.com/studio/terms)。谷歌要求同意以后才能下载第 3 步的工具，而第 4 步的命令不会问你，直接就记下「已同意」。所以 AI agent 做这两步之前，必须先问你并得到你的同意。
+3. **安卓命令行工具。** 从[谷歌的页面](https://developer.android.com/studio#command-line-tools-only)下载。SDK 要放在下面这个文件夹，编译时会去那里找：
+
+   | | `<sdk>` |
+   |---|---|
+   | Mac | `~/Library/Android/sdk` |
+   | Linux | `~/Android/Sdk` |
+   | Windows | `%LOCALAPPDATA%\Android\Sdk` |
+
+   压缩包里只有一个文件夹 `cmdline-tools`。把它里面的东西移到 `<sdk>/cmdline-tools/latest/`，也就是要有 `<sdk>/cmdline-tools/latest/bin/sdkmanager`。放在别处，`sdkmanager` 会报「Could not determine SDK root」。
+4. **SDK 的包。** 这条命令不会问你，直接就替你接受许可协议：
+
+   ```
+   <sdk>/cmdline-tools/latest/bin/sdkmanager "platforms;android-37.1" "build-tools;36.0.0"
+   ```
+
+   不要用 `sdkmanager --licenses`：现在的版本里它什么都不会接受，接着编译会失败，又叫你再运行它。
+
+其余的东西第一次编译时会自己下载。
+
 ## 常见问题
 
-- **终端报「Unable to locate a Java Runtime」或「JAVA_HOME is not set」**：脚本会在 Android Studio 的常见安装位置找它自带的 Java。你的装在别处的话，把 `JAVA_HOME` 设成它的 `jbr` 文件夹。自己跑 `./gradlew` 时，前面加上 `. scripts/find-java.sh && `，见[另一种装法](#另一种装法用-usb-线)。
-- **编译失败，说找不到 SDK**：编译时会去 Android Studio 默认放 SDK 的地方找。你的在别处的话，设环境变量 `ANDROID_HOME`，或者在 `android/local.properties` 里写 `sdk.dir=<路径>`。
+- **终端报「Unable to locate a Java Runtime」或「JAVA_HOME is not set」**：照[不装 Android Studio](#不装-android-studio) 装一个 JDK。用 Android Studio 的话，脚本会在常见安装位置找它自带的 Java；你的装在别处的话，把 `JAVA_HOME` 设成它的 `jbr` 文件夹。自己跑 `./gradlew` 时，前面加上 `. scripts/find-java.sh && `，见[另一种装法](#另一种装法用-usb-线)。
+- **编译失败，说找不到 SDK**：编译时会去[不装 Android Studio](#不装-android-studio) 里列的文件夹找，Android Studio 默认也把 SDK 放在那里。你的在别处的话，设环境变量 `ANDROID_HOME`，或者在 `android/local.properties` 里写 `sdk.dir=<路径>`。
+- **编译报「some licences have not been accepted」，让你运行 `sdkmanager --licenses`**：这条命令在现在的版本里已经不起作用。改为安装[不装 Android Studio](#不装-android-studio) 第 4 步里的两个包。
 - **装不上，提示无法安装或 INSTALL_FAILED_UPDATE_INCOMPATIBLE**：手机上已经有一个用别的签名装的同名 app。卸载它再装，数据会没掉。
 - **更新时说校验值对不上**：`update.json` 和 APK 不是同一次 `release.sh` 生成的。重新跑一次 `release.sh`。
 - **app 里没出现新版本**：到「设置」里点「检查」。刚发布完，GitHub 有时要等一分钟。
-
-### 不装 Android Studio
-
-要 JDK 17 或更新的版本，和[安卓命令行工具](https://developer.android.com/studio#command-line-tools-only)。用 `sdkmanager --licenses` 接受许可协议，把环境变量 `ANDROID_HOME` 设成 SDK 的文件夹（或者在 `android/local.properties` 里写 `sdk.dir=<路径>`）。编译需要的其余 SDK 部分会自己下载。
 
 ## 许可证
 

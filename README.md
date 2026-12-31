@@ -3,9 +3,12 @@
 Your own Android app, just for your phone. It has a home screen, a settings screen and one example tool. You add the tools you want, most easily by asking an AI coding assistant. You build it on your computer and publish it on your own GitHub page; the phone installs it from there in its browser, and after that the app updates itself. No cable, no app store, no server.
 
 - **Who it's for:** people who want to build small tools for themselves and have never written an Android app.
-- **What you need:** a computer (Mac, Windows or Linux), an Android phone and a free GitHub account. Everything is free.
-- **Terminal:** the steps are a few commands in a terminal. An AI coding tool (Claude Code, Codex, Cursor…) can run them for you; each step below has a sentence you can say to it.
-- **Time:** roughly an hour the first time, mostly downloading Android Studio (our estimate; the downloads weren't timed). In our test, on a computer that already had the build's downloads, publishing took under a minute, installing from the phone's browser about 4 minutes and the first update about 3.
+- **What you need:**
+  - a computer (Mac, Windows or Linux)
+  - an Android phone
+  - an AI agent that can run commands on your computer, like Claude Code, Codex or Cursor (or type the commands yourself)
+  - a free [GitHub](https://github.com) account
+- **Time:** mostly downloads, about 1 GB in total (more if you choose Android Studio). In our test on a Mac with a very fast connection, an AI agent went from nothing to a signed app in about 6 minutes, not counting the parts only you can do; most connections will take longer. After that, publishing took under a minute, installing from the phone's browser about 4 minutes and the first update about 3.
 - **Android only.** It won't run on an iPhone.
 
 [中文说明](README.zh.md)
@@ -18,6 +21,22 @@ Your own Android app, just for your phone. It has a home screen, a settings scre
 </p>
 
 *The home screens show two tools. Water was added by following [AGENTS.md](AGENTS.md), as an example; the repo itself comes with only the Counter.*
+
+## Start here: give this to your AI agent
+
+```text
+Read the README and AGENTS.md in https://github.com/yizhouyu/toolbox-starter and set it up for me. Install whatever is missing. Add a tool that tracks how much water I drink, then publish the app to a new repo on my GitHub called my-toolbox.
+```
+
+It installs what's missing (Java and the Android command-line tools, not Android Studio), adds the tool and publishes the app. It stops and asks when it needs you, for five things:
+
+1. Say yes or no to the [Android SDK license](https://developer.android.com/studio/terms): Google's terms for the free tools that build Android apps.
+2. Log in to GitHub. A free account is enough.
+3. Choose whether your code is public or private. The app file itself has to be public either way, so your phone can download it.
+4. Back up the two key files it makes ([step 3](#3-make-your-signing-key)). It waits until you've saved them.
+5. Install the app on your phone ([step 6](#6-install-it-on-your-phone-you)).
+
+Would you rather write the code yourself? [Android Studio](https://developer.android.com/studio) works too, but it's optional. All the steps are below.
 
 ## What you get
 
@@ -32,13 +51,15 @@ Each tool is its own module in `android/` (`feature-*`). Tools can't see each ot
 
 Steps marked **(you)** need you: an AI tool can't log in for you, keep your backups or tap on your phone. The rest you can type yourself or hand to an AI coding tool with the sentence given. So far this has been tested on the Android emulator (Android 16) only, not on a real phone.
 
-### 1. Install three programs (you)
+### 1. Install what's missing
 
-- [Android Studio](https://developer.android.com/studio). Open it once and go through its setup with the defaults, then close it. You don't need to open this project in it: it's only here for the two things building an app needs, Java and the Android SDK, and the scripts find both by themselves.
+- **Java and the Android SDK**, the two things building an app needs. An AI agent can set them up [without Android Studio](#without-android-studio). **(you)** It has to ask you first whether you accept the Android SDK license.
 - [Git](https://git-scm.com/downloads). On Windows it brings **Git Bash**: run the commands below in Git Bash.
-- The [GitHub CLI](https://cli.github.com/) (`gh`). Then make a free account on [GitHub](https://github.com) if you don't have one, and run `gh auth login` in a terminal. It logs you in through the browser.
+- The [GitHub CLI](https://cli.github.com/) (`gh`). **(you)** Then make a free account on [GitHub](https://github.com) if you don't have one, and run `gh auth login` in a terminal. It logs you in through the browser.
 
-Why Android Studio, when you won't use it? It's the one download that gets you Java and the SDK and accepts the SDK licences for you. Without it you'd install a JDK and the Android command-line tools by hand and set them up ([see below](#without-android-studio)). It's also what you'd use for the [other way, with a USB cable](#other-way-with-a-usb-cable).
+With an AI tool, say: **"Install what this project needs, following AGENTS.md."**
+
+**Optional: [Android Studio](https://developer.android.com/studio)**, if you want to write code yourself or use the [other way, with a USB cable](#other-way-with-a-usb-cable). It brings both Java and the SDK. Open it once, go through its setup with the defaults, then close it; the scripts find both by themselves.
 
 ### 2. Get your own copy on GitHub
 
@@ -54,10 +75,11 @@ gh repo create my-toolbox --public --source=. --push
 ```
 
 - The second line sets your commit email to the private address GitHub gives you (it ends in `@users.noreply.github.com`), because anyone can read the email in a public repo. Without it, Git may quietly use your computer's user name and machine name.
-- The last line makes a new public repo, here called `my-toolbox`, and uploads your folder. It has to be public, or the phone can't download from it. (To keep your code private, see [Keep your code private](#keep-your-code-private).)
+- The last line makes a new repo, here called `my-toolbox`, and uploads your folder.
+- **Public or private?** With `--public`, anyone can read your code. To keep it private, follow [Keep your code private](#keep-your-code-private) instead of the last line. Only the app file has to be public, or the phone can't download it.
 - Used `git clone` instead of the ZIP? Run `git remote remove origin` first.
 
-With an AI tool (after `gh auth login`), say: **"Put this folder on my GitHub as a new public repo called my-toolbox, following the README."**
+With an AI tool (after `gh auth login`), say: **"Put this folder on my GitHub as a new repo called my-toolbox, following AGENTS.md."** It asks you whether to make it public or private.
 
 ### 3. Make your signing key
 
@@ -69,7 +91,7 @@ scripts/make-key.sh
 
 This creates `~/toolbox-key/release.jks` and saves its password in `android/keystore.properties`. `.gitignore` keeps both out of git.
 
-**(you) Back up both files now**, somewhere safe: a password manager, a USB stick, a private cloud folder. If you lose the key, you can never update the app on your phone again. You'd have to uninstall it and lose its data. Nobody can recover the key for you.
+**(you) Back up both files now**, somewhere safe: a password manager, a USB stick, a private cloud folder. If you lose the key, you can never update the app on your phone again. You'd have to uninstall it and lose its data. Nobody can recover the key for you. An AI agent has to show you where both files are and wait until you say they're saved before it publishes.
 
 ### 4. Tell the app where to look for updates
 
@@ -148,7 +170,20 @@ So you don't need a server or a login. The trade-off: **the app file and `update
 
 ### Keep your code private
 
-Make your repo private, create a second, empty public repo (say `my-toolbox-releases`), and put that one in `updateUrl`. `release.sh` uploads to whichever repo `updateUrl` names, and the phone downloads from there.
+Use two repos: a private one for your code, and a public one that holds only the app file and `update.json`. In [step 2](#2-get-your-own-copy-on-github), instead of the last line, run:
+
+```
+gh repo create my-toolbox --private --source=. --push
+gh repo create my-toolbox-releases --public --add-readme
+```
+
+(`--add-readme` is there because GitHub can't publish a release in an empty repo.) In step 4, put the second one in `updateUrl`:
+
+```
+updateUrl=https://github.com/<your-user>/my-toolbox-releases/releases/latest/download/update.json
+```
+
+`release.sh` uploads to whichever repo `updateUrl` names, and the phone downloads from there: in step 6, open `github.com/<your-user>/my-toolbox-releases/releases/latest`. The app file stays public, so anyone with the link can download the app.
 
 ### Not using GitHub
 
@@ -181,17 +216,39 @@ From a terminal instead of Android Studio, in the repo folder: `. scripts/find-j
   - On the phone, an "advanced flow" lets you install apps from unverified developers after a one-time setup: turn on developer mode, restart, wait a day, then confirm with your fingerprint or PIN. ([FAQ](https://developer.android.com/developer-verification/guides/faq))
 - What it means here: the FAQ also says "Unregistered apps can only be installed or updated when the advanced flow is enabled or by using ADB." Once the rules cover sideloaded apps where you live, installing from the browser and updating in the app will need either your app's ID registered (the free account is enough) or the advanced flow turned on. Installing over a USB cable keeps working. Google's pages don't say how the first stage has gone so far. That's why [Rename it](#rename-it) suggests an ID of your own.
 
+## Without Android Studio
+
+Tested on a Mac with Apple silicon only; the Windows and Linux folders are the usual ones but haven't been tried. You don't need an administrator password, or `ANDROID_HOME`.
+
+1. **Java.** Install a JDK, version 17 or newer; we tested [Temurin 21](https://adoptium.net/temurin/releases/?version=21). On a Mac, unpack the `.tar.gz` into `~/Library/Java/JavaVirtualMachines/` and it's found by itself. On Windows and Linux, set `JAVA_HOME` to the JDK's folder.
+2. **The license (you).** Read the [Android SDK license](https://developer.android.com/studio/terms). Google asks you to agree to it before you download the tools in step 3, and the command in step 4 records your yes without asking. So an AI agent must ask you, and get your yes, before it does either.
+3. **Android command-line tools.** Download them from [Google's page](https://developer.android.com/studio#command-line-tools-only). The SDK goes in this folder, where the build looks for it:
+
+   | | `<sdk>` |
+   |---|---|
+   | Mac | `~/Library/Android/sdk` |
+   | Linux | `~/Android/Sdk` |
+   | Windows | `%LOCALAPPDATA%\Android\Sdk` |
+
+   The zip holds one folder, `cmdline-tools`. Move what's inside it to `<sdk>/cmdline-tools/latest/`, so that you have `<sdk>/cmdline-tools/latest/bin/sdkmanager`. Anywhere else, `sdkmanager` stops with "Could not determine SDK root".
+4. **The SDK packages.** This command accepts the license for you, without asking:
+
+   ```
+   <sdk>/cmdline-tools/latest/bin/sdkmanager "platforms;android-37.1" "build-tools;36.0.0"
+   ```
+
+   Don't use `sdkmanager --licenses`: in current versions it accepts nothing, and the build then fails and tells you to run it again.
+
+The first build downloads the rest.
+
 ## If something goes wrong
 
-- **The terminal says "Unable to locate a Java Runtime" or "JAVA_HOME is not set".** The scripts look for the Java inside Android Studio in its usual places. If yours is somewhere else, set `JAVA_HOME` to its `jbr` folder. To run `./gradlew` yourself, start with `. scripts/find-java.sh && ` as shown in [Other way](#other-way-with-a-usb-cable).
-- **The build says it can't find the SDK.** The build looks for the SDK where Android Studio puts it. If yours is somewhere else, set `ANDROID_HOME` or put `sdk.dir=<path>` in `android/local.properties`.
+- **The terminal says "Unable to locate a Java Runtime" or "JAVA_HOME is not set".** Install a JDK as described in [Without Android Studio](#without-android-studio). If you use Android Studio, the scripts look for its Java in the usual places; if yours is somewhere else, set `JAVA_HOME` to its `jbr` folder. To run `./gradlew` yourself, start with `. scripts/find-java.sh && ` as shown in [Other way](#other-way-with-a-usb-cable).
+- **The build says it can't find the SDK.** The build looks for it in the folder listed under [Without Android Studio](#without-android-studio), which is also where Android Studio puts it. If yours is somewhere else, set `ANDROID_HOME` or put `sdk.dir=<path>` in `android/local.properties`.
+- **The build says "some licences have not been accepted" and tells you to run `sdkmanager --licenses`.** That command no longer does anything in current versions. Install the two packages in step 4 of [Without Android Studio](#without-android-studio) instead.
 - **The phone won't install it over the app that's there (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`, or a message that the app can't be installed).** The phone already has the app, signed with a different key. Uninstall it and install again. Its data is lost.
 - **The update says the checksum doesn't match.** `update.json` and the app file came from different `release.sh` runs. Run `release.sh` again.
 - **The app doesn't show the new version.** Go to **Settings** and tap **Check**. Right after publishing, GitHub can take a minute.
-
-### Without Android Studio
-
-You need JDK 17 or newer and the [Android command-line tools](https://developer.android.com/studio#command-line-tools-only). Accept the licences with `sdkmanager --licenses`, and set `ANDROID_HOME` to the SDK folder (or put `sdk.dir=<path>` in `android/local.properties`). The build downloads the rest of the SDK it needs.
 
 ## License
 

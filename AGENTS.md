@@ -24,6 +24,22 @@ scripts/
 Rules the build enforces: `app` depends on `core` and every `feature-*`; a `feature-*` depends only on `core`.
 A tool never imports another tool or `app` (it does not compile). Code two tools need goes into `core`.
 
+## Set up (first time only)
+
+1. If this folder was cloned from the starter (`git remote get-url origin` names `yizhouyu/toolbox-starter`), run
+   `git remote remove origin`. The owner's app goes to the owner's own repo, never to the starter's.
+2. Check for Java and the Android SDK: run `. scripts/find-java.sh`, and look for the SDK in `ANDROID_HOME` or the
+   folder the README lists under "Without Android Studio". If either is missing, follow that section: install a JDK and
+   the Android command-line tools. **Do not install Android Studio** unless the owner asks for it.
+3. **Stop and ask before you accept the Android SDK license.** Do this before you download the command-line tools
+   (Google's download page requires agreeing) or install any SDK package (`sdkmanager "<package>"` accepts the license
+   without asking). Tell the owner in one plain sentence what it is, then wait for a clear yes. For example: "To build
+   Android apps I need Google's free Android tools, and Google asks you to agree to its terms first:
+   https://developer.android.com/studio/terms. Is that OK?" "Install whatever is missing" is not a yes. If they say no,
+   stop: the app can't be built without the SDK.
+4. To publish you also need Git and the GitHub CLI (`gh`). **Stop and let the owner log in to GitHub themselves:** ask
+   them to run `gh auth login` in a terminal and tell you when it's done. Never ask for their password or a token.
+
 ## Add a tool
 
 Example: the owner asks for "a water tracker". Pick a short lowercase name, here `water`, and copy the counter:
@@ -58,19 +74,36 @@ Example: the owner asks for "a water tracker". Pick a short lowercase name, here
 
 The README's "Put it on your phone" is the main way. What you can run for the owner, from the repo's root folder:
 
-- First time only: `scripts/make-key.sh`, then set `updateUrl=https://github.com/<user>/<repo>/releases/latest/download/update.json`
-  in `android/gradle.properties` for the GitHub repo this folder is pushed to (`git remote get-url origin`).
-  Never make a second key if `android/keystore.properties` exists, and remind the owner to back up both files
-  that make-key.sh names.
+First time only, in this order:
+
+1. **Ask: should the code be public or private?** Ask before you create any repo, unless the owner already said which.
+   Tell them that the app file itself has to be public either way, so the phone can download and update it.
+   - Public: `gh repo create <repo> --public --source=. --push`.
+   - Private: two repos, as in the README's "Keep your code private": a private one for the code, and a public one
+     (`<repo>-releases`) that holds only the app file and `update.json`.
+2. Run `scripts/make-key.sh`. Never make a second key if `android/keystore.properties` exists.
+3. **Stop and have the owner back up the key. Do not skip this.** Right after making it, give them the full paths of
+   both files (`release.jks` and `android/keystore.properties`) and say why in one sentence: without them they can never
+   update the app on their phone again, only uninstall it, and its data is lost. Suggest a password manager or a private
+   cloud folder. Do not publish until they say both files are saved.
+4. In `android/gradle.properties`, set
+   `updateUrl=https://github.com/<user>/<repo>/releases/latest/download/update.json`, where `<repo>` is the owner's
+   public repo from step 1 (`<repo>-releases` if the code is private). It must never point to `yizhouyu/toolbox-starter`.
+
+Then:
+
 - Each release: `scripts/release.sh "<what changed, one short line>"`, then `git commit -am "Release <version>"`
   and `git push`. If it fails, it puts the version number back; fix the cause and run it again.
   `DRY_RUN=1 scripts/release.sh "…"` builds without uploading.
 - Then tell the owner the phone part (they do it themselves): the first time, open
-  `https://github.com/<user>/<repo>/releases/latest` in the phone's browser and install the `.apk`; after that, the
-  app shows "Version x is available" (or Settings → Check) and they tap Update.
+  `https://github.com/<user>/<repo>/releases/latest` (the repo in `updateUrl`) in the phone's browser and install the
+  `.apk`; after that, the app shows "Version x is available" (or Settings → Check) and they tap Update.
 
-The owner has to do these themselves: `gh auth login`, backing up the key, and every tap on the phone. Do not create
-a GitHub repo, change a repo's visibility or delete releases unless the owner asked for exactly that.
+In your final summary, remind the owner once more to keep both key files safe, with their full paths.
+
+Only the owner can do these: agree to the Android SDK license, log in to GitHub, back up the key files, and tap on the
+phone. When you reach one, stop, say in plain words what to do and why, and wait. Do not create a GitHub repo, change a
+repo's visibility or delete releases unless the owner asked for exactly that.
 
 ## Conventions
 
@@ -80,7 +113,7 @@ a GitHub repo, change a repo's visibility or delete releases unless the owner as
   `values-fr`) in each module.
 - Data stays on the phone (SharedPreferences, or files in `context.filesDir`). Logic that can be tested goes into a
   class without Android types, with a JVM unit test next to it (see `Counter` and `CounterTest`).
-- New libraries: only from `google()` / `mavenCentral()`, with an open-source licence, and only when the platform
+- New libraries: only from `google()` / `mavenCentral()`, with an open-source license, and only when the platform
   or the existing ones cannot do it. Say why in the commit message.
 - Permissions a tool needs go into that tool's `src/main/AndroidManifest.xml`.
 
@@ -95,17 +128,17 @@ cd android
 
 Run the unit tests and the build before saying a change is done.
 
-If `./gradlew` fails with "Unable to locate a Java Runtime" or "JAVA_HOME is not set", the owner probably has
-Android Studio but no separate Java. Run `scripts/find-java.sh` first, in the same shell command, from the repo's
-root folder; it uses the Java inside Android Studio:
+If `./gradlew` fails with "Unable to locate a Java Runtime" or "JAVA_HOME is not set", there is no
+Java the terminal can find. Run `scripts/find-java.sh` first, in the same shell command, from the repo's
+root folder; it uses the Java inside Android Studio if that is installed:
 
 ```
 . scripts/find-java.sh && (cd android && ./gradlew testDebugUnitTest assembleDebug)
 ```
 
 It looks in the usual Android Studio folders on macOS, Windows (Git Bash) and Linux; only the macOS ones have been
-tried. If it finds nothing, ask the owner where Android Studio is and set `JAVA_HOME` to its `jbr` folder. Do not
-change `gradlew`.
+tried. If it finds nothing, install a JDK as in "Set up" above. (If the owner does have Android Studio, in an unusual
+place, set `JAVA_HOME` to its `jbr` folder instead.) Do not change `gradlew`.
 
 ## Do not change (without the owner saying so, and telling them what it costs)
 
