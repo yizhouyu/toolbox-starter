@@ -3,8 +3,11 @@
 Your own Android app, just for your phone. It has a home screen, a settings screen and one example tool. You add the tools you want, most easily by asking an AI coding assistant. You build it on your computer and publish it on your own GitHub page; the phone installs it from there in its browser, and after that the app updates itself. No cable, no app store, no server.
 
 - **Who it's for:** people who want to build small tools for themselves and have never written an Android app.
-- **What you need:** a computer (Mac, Windows or Linux), an Android phone and a free GitHub account. Everything is free.
-- **Terminal:** the steps are a few commands in a terminal. An AI agent that can run commands on your computer (Claude Code, Codex, Cursor…) can do them for you.
+- **What you need:**
+  - a computer (Mac, Windows or Linux)
+  - an Android phone
+  - an AI agent that can run commands on your computer, like Claude Code, Codex or Cursor (or type the commands yourself)
+  - a free [GitHub](https://github.com) account
 - **Time:** mostly downloads, about 1 GB in total (more if you choose Android Studio). In our test on a Mac with a very fast connection, an AI agent went from nothing to a signed app in about 6 minutes, not counting the parts only you can do; most connections will take longer. After that, publishing took under a minute, installing from the phone's browser about 4 minutes and the first update about 3.
 - **Android only.** It won't run on an iPhone.
 
